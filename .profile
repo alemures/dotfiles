@@ -1,6 +1,6 @@
 # Default programs
 export TERMINAL='urxvtc'
-export EDITOR='vim'
+export EDITOR='nvim'
 export BROWSER='google-chrome'
 export QT_QPA_PLATFORMTHEME=qt5ct
 

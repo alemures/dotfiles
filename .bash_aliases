@@ -10,6 +10,8 @@ if [ -x /usr/bin/dircolors ]; then
     alias diff='diff --color=auto'
 fi
 
+alias vim='nvim'
+
 # some more ls aliases
 alias ll='ls -l'
 alias la='ls -A'
