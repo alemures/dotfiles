@@ -88,4 +88,6 @@ fi
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
+eval "$(/home/alejandro/.local/bin/mise activate bash)"
+
 fastfetch
