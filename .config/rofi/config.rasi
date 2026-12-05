@@ -1,5 +1,5 @@
 configuration {
-    font: "Ubuntu 10";
+    font: "Ubuntu Nerd Font 10";
     line-margin: 10;
 
     display-ssh:    "";
@@ -10,14 +10,5 @@ configuration {
     show-icons:     true;
 }
 
-
 @theme "~/.config/rofi/nord.rasi"
 
-listview {
-	lines: 6;
-	columns: 2;
-}
-
-window {
-	width: 30%;
-}
