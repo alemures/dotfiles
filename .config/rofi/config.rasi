@@ -1,5 +1,5 @@
 configuration {
-    font: "Ubuntu Nerd Font 10";
+    font: "Ubuntu Nerd Font Propo 10";
     line-margin: 10;
 
     display-ssh:    "";
