@@ -1,5 +1,5 @@
 # Default programs
-export TERMINAL='urxvtc'
+export TERMINAL='alacritty'
 export EDITOR='nvim'
 export BROWSER='google-chrome'
 export QT_QPA_PLATFORMTHEME=qt5ct

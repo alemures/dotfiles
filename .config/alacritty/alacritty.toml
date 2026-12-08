@@ -1,0 +1,40 @@
+[font]
+normal = { family = "UbuntuMono Nerd Font", style = "Regular" }
+size = 8
+
+[scrolling]
+history = 20000
+
+[colors.primary]
+foreground = "#000000"
+background = "#ffffff"
+
+[colors.cursor]
+cursor = "#7f7f7f"
+
+[colors.normal]
+black   = "#000000"
+red     = "#990000"
+green   = "#00a600"
+yellow  = "#999900"
+blue    = "#0000b2"
+magenta = "#b200b2"
+cyan    = "#00a6b2"
+white   = "#bfbfbf"
+
+[colors.bright]
+black   = "#666666"
+red     = "#e50000"
+green   = "#00d900"
+yellow  = "#e5e500"
+blue    = "#0000ff"
+magenta = "#e500e5"
+cyan    = "#00e5e5"
+white   = "#e5e5e5"
+
+[keyboard]
+bindings = [
+    { key = "K", mods = "Alt", action = "IncreaseFontSize" },
+    { key = "J", mods = "Alt", action = "DecreaseFontSize" },
+    { key = "R", mods = "Alt", action = "ResetFontSize" },
+]
