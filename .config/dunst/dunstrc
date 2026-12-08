@@ -16,7 +16,7 @@
     separator_color = "#4C566A"
 
     idle_threshold = 120
-    font = UbuntuMono Nerd Font 11
+    font = UbuntuMono Nerd Font Mono 11
     format = "<b>%s</b>\n%b"
 
     icon_position = off
