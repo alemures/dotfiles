@@ -10,26 +10,31 @@ foreground = "#000000"
 background = "#ffffff"
 
 [colors.cursor]
+text   = "#000000"
 cursor = "#7f7f7f"
+
+[colors.selection]
+text       = "#000000"
+background = "#dce7f5"
 
 [colors.normal]
 black   = "#000000"
-red     = "#990000"
-green   = "#00a600"
-yellow  = "#999900"
-blue    = "#0000b2"
-magenta = "#b200b2"
-cyan    = "#00a6b2"
+red     = "#a83232"
+green   = "#287c36"
+yellow  = "#85700d"
+blue    = "#345b9e"
+magenta = "#913b91"
+cyan    = "#187b86"
 white   = "#bfbfbf"
 
 [colors.bright]
 black   = "#666666"
-red     = "#e50000"
-green   = "#00d900"
-yellow  = "#e5e500"
-blue    = "#0000ff"
-magenta = "#e500e5"
-cyan    = "#00e5e5"
+red     = "#cb4848"
+green   = "#398447"
+yellow  = "#887316"
+blue    = "#5076b3"
+magenta = "#b34eb3"
+cyan    = "#20818b"
 white   = "#e5e5e5"
 
 [keyboard]
