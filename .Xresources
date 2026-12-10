@@ -46,29 +46,6 @@
 *.color14: nord7
 *.color15: nord6
 
-! URxvt - Terminal.app Basic, macOS Terminal light theme
-
-URxvt.foreground: #000000
-URxvt.background: #ffffff
-URxvt.cursorColor: #7f7f7f
-
-URxvt.color0: #000000
-URxvt.color1: #990000
-URxvt.color2: #00a600
-URxvt.color3: #999900
-URxvt.color4: #0000b2
-URxvt.color5: #b200b2
-URxvt.color6: #00a6b2
-URxvt.color7: #bfbfbf
-URxvt.color8: #666666
-URxvt.color9: #e50000
-URxvt.color10: #00d900
-URxvt.color11: #e5e500
-URxvt.color12: #0000ff
-URxvt.color13: #e500e5
-URxvt.color14: #00e5e5
-URxvt.color15: #e5e5e5
-
 ! Xft font
 
 Xft.antialias: true
@@ -76,35 +53,3 @@ Xft.rgba: rgb
 Xft.hinting: true
 Xft.hintstyle: hintslight
 Xft.lcdfilter: lcddefault
-
-! URxvt
-
-URxvt*geometry: 80x240+0+0
-URxvt.font: xft:JetBrainsMono Nerd Font:style=regular:size=10
-URxvt.saveLines: 20000
-URxvt.scrollBar: false
-URxvt.keysym.Shift-Up: command:\033]720;1\007
-URxvt.keysym.Shift-Down: command:\033]721;1\007
-URxvt.keysym.Shift-Control-V: eval:paste_clipboard
-URxvt.keysym.Shift-Control-C: eval:selection_to_clipboard
-URxvt.iso14755: false
-URxvt.iso14755_52: false
-
-! Plugins
-URxvt.perl-ext-common: default,keyboard-select,url-select
-
-! resize-font (default, installed in /usr/lib/x86_64-linux-gnu/urxvt)
-URxvt.keysym.Meta-k: font-size:increase
-URxvt.keysym.Meta-j: font-size:decrease
-URxvt.keysym.Meta-r: font-size:reset
-
-! keyboard-select
-URxvt.keysym.Meta-Escape: perl:keyboard-select:activate
-URxvt.keysym.Meta-s: perl:keyboard-select:search
-URxvt.keyboard-select.clipboard: true
-
-! url-select
-URxvt.keysym.Meta-u: perl:url-select:select_next
-URxvt.url-select.launcher: sensible-browser
-URxvt.url-select.underline: true
-URxvt.url-select.button: 1
