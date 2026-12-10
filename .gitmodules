@@ -10,6 +10,3 @@
 [submodule ".vim/pack/vendor/start/nerdtree"]
 	path = .vim/pack/vendor/start/nerdtree
 	url = https://github.com/preservim/nerdtree.git
-[submodule "scripts"]
-	path = scripts
-	url = https://github.com/alemures/dotfiles-scripts.git
