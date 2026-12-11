@@ -1,11 +1,10 @@
-import os from 'os';
-import { getEnvVar, run } from './utils';
+import { getEnvVar, run, selectOption } from './utils';
 
 const home = getEnvVar('HOME');
 const terminal = getEnvVar('TERMINAL');
 const editor = getEnvVar('EDITOR');
 
-const configs: Record<string, string | undefined> = {
+const configs: Record<string, string> = {
   alacritty: `${home}/.config/alacritty/alacritty.toml`,
   bash_aliases: `${home}/.bash_aliases`,
   bash: `${home}/.bashrc`,
@@ -20,14 +19,9 @@ const configs: Record<string, string | undefined> = {
   xresources: `${home}/.Xresources`,
 };
 
-const dmenuResult = run({
-  command: 'dmenu',
-  args: ['-i', '-p', 'Edit config file:'],
-  options: { input: Object.keys(configs).join(os.EOL), silentExit: true },
-});
-
-const configPath = configs[dmenuResult.stdout.trim()];
-if (!configPath) throw new Error('Invalid config option');
+const choice = selectOption('Edit config file:', Object.keys(configs));
+if (choice === undefined) process.exit(0);
+const configPath = configs[choice];
 
 run({
   command: terminal,

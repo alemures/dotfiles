@@ -1,10 +1,9 @@
-import os from 'os';
-import { getEnvVar, run } from './utils';
+import { getEnvVar, run, selectOption } from './utils';
 
 const terminal = getEnvVar('TERMINAL');
 const editor = getEnvVar('EDITOR');
 
-const configs: Record<string, string | undefined> = {
+const configs: Record<string, string> = {
   'dhcpcd.conf': '/etc/dhcpcd.conf',
   'resolv.conf': '/etc/resolv.conf',
   'sources.list': '/etc/apt/sources.list',
@@ -16,14 +15,9 @@ const configs: Record<string, string | undefined> = {
   sudoers: '/etc/sudoers',
 };
 
-const dmenuResult = run({
-  command: 'dmenu',
-  args: ['-i', '-p', 'Edit system config file:'],
-  options: { input: Object.keys(configs).join(os.EOL), silentExit: true },
-});
-
-const configPath = configs[dmenuResult.stdout.trim()];
-if (!configPath) throw new Error('Invalid config option');
+const choice = selectOption('Edit system config file:', Object.keys(configs));
+if (choice === undefined) process.exit(0);
+const configPath = configs[choice];
 
 // Root requires full path to editor as it was installed via mise
 const editorFullPathOutput = run({

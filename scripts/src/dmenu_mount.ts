@@ -1,46 +1,28 @@
 import os from 'os';
-import { alertInfo, getEnvVar, run } from './utils';
+import { alertInfo, getEnvVar, run, selectOption } from './utils';
 
 const home = getEnvVar('HOME');
 
-function parseDevice(device: string) {
-  const splittedDevice = device.split(' ');
-  return {
-    name: splittedDevice[0],
-    type: splittedDevice[1],
-    size: splittedDevice[2],
-    mountpoint: splittedDevice[3] || undefined,
-  };
-}
-
 const lsblkResult = run({
   command: 'lsblk',
-  args: ['-rpo', 'name,type,size,mountpoint'],
+  args: ['-rpno', 'name,type,size,mountpoint'],
 });
 
 const devices = lsblkResult.stdout
   .trim()
   .split(os.EOL)
-  .filter((line) => line.includes('part') || line.includes('rom'));
+  .filter((line) => /^\S+ (part|rom) /.test(line));
 
-const deviceNames = devices.map((deviceInfo) => deviceInfo.split(' ')[0]);
+const device = selectOption('Mount/Unmount partition:', devices);
+if (device === undefined) process.exit(0);
+const [name, , , mountpoint] = device.split(' ');
 
-const dmenuResult = run({
-  command: 'dmenu',
-  args: ['-i', '-l', '20', '-p', 'Mount/Umount partition:'],
-  options: { input: devices.join(os.EOL), silentExit: true },
-});
-
-const parsedDevice = parseDevice(dmenuResult.stdout.trim());
-if (!deviceNames.includes(parsedDevice.name))
-  throw new Error('Invalid block device');
-
-if (parsedDevice.mountpoint) {
+if (mountpoint) {
   run({
     command: 'pkexec',
-    args: ['umount', parsedDevice.name],
+    args: ['umount', name],
   });
-  alertInfo(`Umounted ${parsedDevice.name}`);
+  alertInfo(`Unmounted ${name}`);
 } else {
   const findResult = run({
     command: 'find',
@@ -58,23 +40,13 @@ if (parsedDevice.mountpoint) {
     ],
   });
 
-  const directories = findResult.stdout.trim();
-
-  const dmenuResult = run({
-    command: 'dmenu',
-    args: ['-i', '-p', 'Mount point:'],
-    options: { input: directories, silentExit: true },
-  });
-
-  const targetDirectory = dmenuResult.stdout.trim();
-
-  if (!directories.split(os.EOL).includes(targetDirectory)) {
-    throw new Error('Invalid target directory');
-  }
+  const directories = findResult.stdout.trim().split(os.EOL);
+  const targetDirectory = selectOption('Mount point:', directories);
+  if (targetDirectory === undefined) process.exit(0);
 
   run({
     command: 'pkexec',
-    args: ['mount', parsedDevice.name, targetDirectory],
+    args: ['mount', name, targetDirectory],
   });
-  alertInfo(`Mounted ${parsedDevice.name} in ${targetDirectory}`);
+  alertInfo(`Mounted ${name} in ${targetDirectory}`);
 }

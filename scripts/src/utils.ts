@@ -12,62 +12,8 @@ const isDebug = getEnvVar('DEBUG', '');
 process.on('uncaughtException', function (err) {
   if (isDebug) console.error('ERROR:', err);
   alertError(err.message);
+  process.exitCode = 1;
 });
-
-class XResources {
-  values: Map<string, string>;
-  constructor() {
-    this.values = XResources.load();
-  }
-  get(key: string) {
-    const value = this.values.get(key);
-    if (value) {
-      return value;
-    }
-    throw new Error(`Missing or empty '${key}' key in XResources file`);
-  }
-  static load() {
-    const result = run({
-      command: 'xrdb',
-      args: ['-query'],
-    });
-    const values = new Map<string, string>();
-    result.stdout
-      .trim()
-      .split(os.EOL)
-      .forEach((item) => {
-        const colonPosition = item.indexOf(':');
-        values.set(
-          item.substring(0, colonPosition).trim(),
-          item.substring(colonPosition + 1).trim()
-        );
-      });
-    return values;
-  }
-}
-
-const xResources = new XResources();
-
-const theme = {
-  foreground: xResources.get('*.foreground'),
-  background: xResources.get('*.background'),
-  color0: xResources.get('*.color0'),
-  color1: xResources.get('*.color1'),
-  color2: xResources.get('*.color2'),
-  color3: xResources.get('*.color3'),
-  color4: xResources.get('*.color4'),
-  color5: xResources.get('*.color5'),
-  color6: xResources.get('*.color6'),
-  color7: xResources.get('*.color7'),
-  color8: xResources.get('*.color8'),
-  color9: xResources.get('*.color9'),
-  color10: xResources.get('*.color10'),
-  color11: xResources.get('*.color11'),
-  color12: xResources.get('*.color12'),
-  color13: xResources.get('*.color13'),
-  color14: xResources.get('*.color14'),
-  color15: xResources.get('*.color15'),
-};
 
 export function getEnvVar(name: string, defaultValue?: string) {
   const value = process.env[name];
@@ -94,33 +40,16 @@ export function alertError(message: string) {
   ]);
 }
 
-export function checkExitOnFailure(
-  spawnResult: SpawnSyncReturns<string>,
-  command: string,
-  silentExit: boolean
-) {
-  let error;
-  let status;
+function checkExitOnFailure(result: SpawnSyncReturns<string>, command: string) {
+  if (result.status === 0 && !result.error) return;
 
-  if (spawnResult.status) {
-    error = new Error(
-      spawnResult.stderr.trim() ||
-        `Command ${command} error status: ${spawnResult.status}`
-    );
-    status = spawnResult.status;
-  } else if (spawnResult.error) {
-    error = spawnResult.error;
-    status = -1;
-  }
-
-  if (error && status) {
-    if (!silentExit) {
-      alertError(error.message);
-    }
-
-    if (isDebug) console.error('ERROR:', error);
-    process.exit(status);
-  }
+  const message =
+    result.error?.message ??
+    (result.stderr.trim() ||
+      `Command ${command} failed: (${String(result.signal ?? result.status)})`);
+  alertError(message);
+  if (isDebug) console.error('ERROR:', message);
+  process.exit(result.status ?? 1);
 }
 
 interface RunArgsOptions {
@@ -128,7 +57,6 @@ interface RunArgsOptions {
   cmd?: string;
   shell?: boolean;
   exitOnFailure?: boolean;
-  silentExit?: boolean;
 }
 
 interface RunArgs {
@@ -145,40 +73,30 @@ export function run({ command, args = [], options = {} }: RunArgs) {
     shell: options.shell,
   } as SpawnSyncOptionsWithStringEncoding;
 
-  const exitOnFailure =
-    options.exitOnFailure !== undefined ? options.exitOnFailure : true;
-  const silentExit =
-    options.silentExit !== undefined ? options.silentExit : false;
-
-  // Automatically add dmenu style arguments
-  if (command === 'dmenu') {
-    command = 'rofi';
-    args = args.concat(getDMenuStyleArgs()).concat('-dmenu');
-  }
+  const { exitOnFailure = true } = options;
 
   if (isDebug) console.log('COMMAND:', command, args);
 
   const result = spawnSync(command, args, spawnOptions);
   if (exitOnFailure) {
-    checkExitOnFailure(result, command, silentExit);
+    checkExitOnFailure(result, command);
   }
   return result;
 }
 
-function getDMenuStyleArgs() {
-  const xResourcesFont = xResources.get('URxvt.font');
-  // Removes "xft:" prefix
-  const font = xResourcesFont.substring(4);
-  return [
-    '-fn',
-    font,
-    '-sb',
-    theme.color6,
-    '-nb',
-    theme.background,
-    '-nf',
-    theme.foreground,
-    '-sf',
-    theme.color8,
-  ];
+export function selectOption(prompt: string, choices: string[]) {
+  if (choices.length === 0) return;
+
+  const result = run({
+    command: 'rofi',
+    args: ['-dmenu', '-i', '-no-custom', '-p', prompt],
+    options: { input: choices.join(os.EOL), exitOnFailure: false },
+  });
+
+  // Rofi uses status 1 for cancellation as well as startup errors.
+  if (result.status === 1 && !result.stderr.trim()) return;
+  checkExitOnFailure(result, 'rofi');
+
+  const choice = result.stdout.trim();
+  if (choices.includes(choice)) return choice;
 }

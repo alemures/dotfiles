@@ -1,6 +1,5 @@
 import fs from 'fs';
-import os from 'os';
-import { run, alertInfo, getEnvVar } from './utils';
+import { run, alertInfo, getEnvVar, selectOption } from './utils';
 
 const home = getEnvVar('HOME');
 const outDir = `${home}/Pictures/Screenshots`;
@@ -38,20 +37,15 @@ function editScreenshot() {
   });
 }
 
-const modes: Record<string, (() => void) | undefined> = {
+const modes: Record<string, () => void> = {
   '1.fullscreen': () => takeScreenshot(['-d', '1', filename]),
   '2.delayed_fullscreen': () => takeScreenshot(['-d', '3', filename]),
   '3.section_or_window': () => takeScreenshot(['-s', filename]),
   '4.edit_fullscreen': () => editScreenshot(),
 };
 
-const dmenuResult = run({
-  command: 'dmenu',
-  args: ['-i', '-l', '4', '-p', 'Screenshot type:'],
-  options: { input: Object.keys(modes).join(os.EOL), silentExit: true },
-});
-
-const modeFn = modes[dmenuResult.stdout.trim()];
-if (!modeFn) throw new Error('Invalid screenshot mode');
+const choice = selectOption('Screenshot type:', Object.keys(modes));
+if (choice === undefined) process.exit(0);
+const modeFn = modes[choice];
 
 modeFn();
