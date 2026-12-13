@@ -8,6 +8,9 @@ configuration {
     display-window: "";
     display-combi:  "";
     show-icons:     true;
+    matching: "fuzzy";
+    sort: true;
+    sorting-method: "fzf";
 }
 
 @theme "~/.config/rofi/nord.rasi"
