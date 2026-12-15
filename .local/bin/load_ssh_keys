@@ -1,3 +1,4 @@
 #!/bin/bash
+set -euo pipefail
 
 grep -slR "PRIVATE" $HOME/.ssh/ | xargs ssh-add
