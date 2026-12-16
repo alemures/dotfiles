@@ -3,7 +3,7 @@ if [ -x /usr/bin/dircolors ]; then
     test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
 fi
 
-alias ls='ls -hN --color=auto --group-directories-first'
+alias ls='eza --icons --git --group-directories-first'
 alias dir='dir --color=auto'
 alias vdir='vdir --color=auto'
 alias grep='grep --color=auto'
@@ -17,7 +17,6 @@ alias vim='nvim'
 # some more ls aliases
 alias ll='ls -l'
 alias la='ls -A'
-alias l='ls -CF'
 
 alias mv='mv -iv'
 alias rm='rm -i'
