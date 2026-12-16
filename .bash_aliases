@@ -4,6 +4,7 @@ if [ -x /usr/bin/dircolors ]; then
 fi
 
 alias ls='eza --icons --git --group-directories-first'
+alias cat='bat --paging never --theme "Catppuccin Latte"'
 alias dir='dir --color=auto'
 alias vdir='vdir --color=auto'
 alias grep='grep --color=auto'
