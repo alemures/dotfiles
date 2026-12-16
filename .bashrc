@@ -63,6 +63,7 @@ fi
 
 eval "$("$HOME/.local/bin/mise" activate bash)"
 eval "$(zoxide init bash --cmd cd)"
+eval "$(starship init bash)"
 
 # Skip the banner in login shells, where .profile may launch startx.
 if ! shopt -q login_shell && command -v fastfetch >/dev/null; then
