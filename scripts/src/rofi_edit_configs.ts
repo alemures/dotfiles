@@ -16,6 +16,7 @@ const configs: Record<string, string> = {
   picom: `${home}/.config/picom/picom.conf`,
   profile: `${home}/.profile`,
   rofi: `${home}/.config/rofi/config.rasi`,
+  starship: `${home}/.config/starship.toml`,
   xresources: `${home}/.Xresources`,
 };
 
