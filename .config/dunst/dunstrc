@@ -16,7 +16,7 @@
     separator_color = "#4C566A"
 
     idle_threshold = 120
-    font = JetBrainsMono Nerd Font 10
+    font = JetBrainsMono Nerd Font Propo 10
     format = "<b>%s</b>\n%b"
 
     icon_position = off
