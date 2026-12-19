@@ -2,7 +2,7 @@
 export TERMINAL='alacritty'
 export EDITOR='nvim'
 export BROWSER='google-chrome'
-export QT_QPA_PLATFORMTHEME=qt5ct:qt6ct
+export QT_QPA_PLATFORMTHEME=qt5ct
 
 # From tzselec
 export TZ='Europe/Madrid'
